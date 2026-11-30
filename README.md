@@ -1,35 +1,32 @@
-# Developer 2 Frontend
+# Sixth Bank Frontend
 
-Isolated frontend workspace for Group Banking & Community. Contains Flutter mobile and Next.js web shells for later integration.
+Consolidated frontend workspace for Developers 1, 2, and 3. The original workstream folders in the parent workspace remain unchanged as source backups.
 
-Owned products: Cooperative, Ajo / Esusu, Target Savings, Revenue, Agent Network.
+## Applications
 
-- `mobile/`: Flutter, Riverpod, go_router
-- `web/`: Next.js App Router and TypeScript
-- `docs/`: implementation status, specification gaps, integration notes
+- `mobile/` is the customer Flutter app. It uses Developer 1's core-banking app, onboarding, session security, and shell. Developer 2's group and community features are registered in the same router. Developer 3's Flutter product packages live under `packages/developer3/`, with `/services/*` entry routes; adapter-backed feature screens remain pending.
+- `web/` is the Next.js app. It contains Developer 2's group and collector routes, a restricted Developer 3 business dashboard, merchant integration status pages, and Developer 1's `/admin/*` staff console layouts for all 30 specified back-office destinations.
+- `packages/developer3/` contains the merchant-tools, escrow, instant-loan, Pay Am Small, spending-insights, and web feature packages.
+- `docs/FRONTEND_INTEGRATION.md` tracks the consolidation architecture and remaining work.
 
-This is an in-progress implementation with all 87 handoff inventory routes represented in `docs/IMPLEMENTATION_STATUS.md`: 10 are in progress and 77 are blocked by missing backend schemas, session/PIN integration, or other documented dependencies. The mobile route coverage includes Cooperative, Ajo / Esusu, Target Savings, Revenue, and Agent Network. The web route coverage includes Cooperative administration, the Ajo organizer view, Revenue collector operations, and Agent Network backoffice. Screens with missing contracts show unavailable states and keep consequential actions disabled. Cooperative creation and Ajo creation use documented request shapes; Ajo reporting and several other flows remain disabled where required context or upload/response contracts are missing. Requirements remain in `../Developer_2_Group_Banking_and_Community_WITH_STITCH/Developer_2_Group_Banking_and_Community/`.
+## Run locally
 
-## Run
+Mobile, from `mobile/`:
 
-Mobile: from `mobile/`, run `flutter pub get`, then `flutter run --dart-define=API_BASE_URL=<backend-base-url>`.
+```powershell
+flutter pub get
+flutter run --dart-define=API_BASE_URL=<backend-base-url>
+```
 
-Web: dependencies are installed; from `web/`, run `npm run dev`. On this Windows host the native SWC binary is rejected, so use `npm run dev:wasm` and `npm run build:wasm`; the WASM fallback is for local development only.
+Web, from `web/`:
 
-To preview supplied screens as clearly labeled, read-only design images, see [docs/DESIGN_DEMO_MODE.md](docs/DESIGN_DEMO_MODE.md). This opt-in mode uses `DEVELOPER_TWO_DESIGN_DEMO=true`; it does not provide live account data or enable actions.
+```powershell
+npm install
+npm run dev
+```
 
-The cooperative-create call also expects an access token in secure storage under the temporary `access_token` key. The key and refresh flow must be replaced with the shared SessionManager during integration. Registered cooperatives cannot be submitted until their document flow is connected.
+The mobile app requires a backend implementing the documented APIs. The Developer 3 business dashboard mounts the supplied package UI in a restricted state because the backend response schema is undocumented. Other merchant route entries show integration status; they do not display sample financial data or submit actions. Back-office routes likewise keep authentication, data and state-changing controls disabled until staff auth, response schemas and authorization rules are specified.
 
-The apps currently expose a Developer 2 shell. Shared navigation, auth, API client, and product routes must be aligned before integration.
+## Completion status
 
-## Handoff and verification
-
-- `docs/IMPLEMENTATION_STATUS.md` tracks each handoff screen ID, route, platform, current status, and primary file.
-- `docs/SPEC_GAPS.md` lists missing contracts and their user-facing impact.
-- `docs/INTEGRATION_NOTES.md` records auth, API, and cross-team integration dependencies.
-- `docs/NEXT_STEPS.md` lists the ordered handoff required to unlock blocked screens.
-- `mock-api/README.md` documents the local Target Savings contract mock and its limits.
-- Mobile static analysis: from `mobile/`, run `dart analyze` (or `flutter analyze`).
-- Web production build: from `web/`, run `npm run build:wasm` on Windows when native SWC is unavailable.
-
-
+The shared mobile route merge is integrated and passes `flutter analyze`; an Android build is blocked because no Android SDK is configured, and no tests were run. The Next.js app passes `npm run build`. Developer 1's back-office screen layouts are present, but real staff workflows, API-backed records and unfinished mobile features remain follow-up work. Developer 3's packages require approved host adapters and API response mappings before production screens or actions can be enabled. See each workstream's `IMPLEMENTATION_STATUS.md`, `SPEC_GAPS.md`, and `INTEGRATION_NOTES.md` before treating any feature as ready.

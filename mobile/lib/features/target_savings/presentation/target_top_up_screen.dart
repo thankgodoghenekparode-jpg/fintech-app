@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/i18n/app_text.dart';
 import '../../../core/formatting/money_amount.dart';
-import '../../../core/network/api_client.dart';
+import '../../../core/network/group_api_client.dart';
 import '../../../core/security/pin_entry_dialog.dart';
 import '../data/target_savings_repository.dart';
 
@@ -113,7 +113,7 @@ class _TargetGoalTopUpScreenState extends ConsumerState<TargetGoalTopUpScreen> {
           _complete = true;
         });
       }
-    } on ApiRequestFailure catch (failure) {
+    } on GroupApiRequestFailure catch (failure) {
       if (mounted) {
         setState(() {
           if (failure.code != 'network_error') {

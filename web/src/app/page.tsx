@@ -7,6 +7,8 @@ const products = [
   { name: en.products.targetSavings, href: null },
   { name: en.products.revenue, href: '/collector/sample-organization/dashboard' },
   { name: en.products.agents, href: '/backoffice/agents' },
+  { name: 'Merchant tools', href: '/business/preview/dashboard' },
+  { name: 'Staff back-office', href: '/admin' },
 ];
 
 export default function HomePage() {

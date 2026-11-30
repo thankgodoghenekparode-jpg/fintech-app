@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:developer_2_mobile/core/formatting/money_amount.dart';
+import 'package:yourapp_mobile/core/formatting/money_amount.dart';
 
 void main() {
   group('parseNairaToKobo', () {

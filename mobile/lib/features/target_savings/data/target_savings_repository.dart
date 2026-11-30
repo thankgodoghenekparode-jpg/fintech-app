@@ -2,17 +2,17 @@ import 'dart:math';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/network/api_client.dart';
+import '../../../core/network/group_api_client.dart';
 
 final targetSavingsRepositoryProvider = Provider<TargetSavingsRepository>(
-  (ref) => TargetSavingsRepository(apiClient: ref.read(apiClientProvider)),
+  (ref) => TargetSavingsRepository(apiClient: ref.read(groupApiClientProvider)),
 );
 
 class TargetSavingsRepository {
-  const TargetSavingsRepository({required ApiClient apiClient})
+  const TargetSavingsRepository({required GroupApiClient apiClient})
       : _apiClient = apiClient;
 
-  final ApiClient _apiClient;
+  final GroupApiClient _apiClient;
 
   Future<String> verifyPin(String pin) async {
     final response = await _apiClient.post<Map<String, dynamic>>(
@@ -21,7 +21,7 @@ class TargetSavingsRepository {
     );
     final token = response.data?['pinToken'];
     if (token is! String || token.isEmpty) {
-      throw const ApiRequestFailure('invalid_pin_response');
+      throw const GroupApiRequestFailure('invalid_pin_response');
     }
     return token;
   }

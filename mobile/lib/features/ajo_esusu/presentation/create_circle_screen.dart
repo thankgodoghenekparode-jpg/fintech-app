@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/i18n/app_text.dart';
 import '../../../core/formatting/money_amount.dart';
-import '../../../core/network/api_client.dart';
+import '../../../core/network/group_api_client.dart';
 import '../data/ajo_repository.dart';
 
 class CreateCircleScreen extends ConsumerStatefulWidget {
@@ -92,7 +92,7 @@ class _CreateCircleScreenState extends ConsumerState<CreateCircleScreen> {
             protectionMode: _protectionMode,
           );
       if (mounted) setState(() => _created = true);
-    } on ApiRequestFailure catch (failure) {
+    } on GroupApiRequestFailure catch (failure) {
       if (mounted) {
         setState(() {
           _creationUncertain = failure.code == 'network_error';

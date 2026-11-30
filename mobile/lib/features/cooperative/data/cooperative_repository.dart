@@ -1,18 +1,18 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/network/api_client.dart';
+import '../../../core/network/group_api_client.dart';
 
 final cooperativeRepositoryProvider = Provider<CooperativeRepository>((ref) {
   return CooperativeRepository(
-    apiClient: ref.watch(apiClientProvider),
+    apiClient: ref.watch(groupApiClientProvider),
   );
 });
 
 class CooperativeRepository {
-  const CooperativeRepository({required ApiClient apiClient})
+  const CooperativeRepository({required GroupApiClient apiClient})
       : _apiClient = apiClient;
 
-  final ApiClient _apiClient;
+  final GroupApiClient _apiClient;
 
   Future<void> create({
     required String name,
@@ -32,7 +32,7 @@ class CooperativeRepository {
           'adminPhones': adminPhones,
         },
       );
-    } on ApiRequestFailure catch (failure) {
+    } on GroupApiRequestFailure catch (failure) {
       throw CooperativeRequestFailure(failure.code);
     }
   }

@@ -1,15 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/network/api_client.dart';
+import '../../../core/network/group_api_client.dart';
 
 final ajoRepositoryProvider = Provider<AjoRepository>(
-  (ref) => AjoRepository(ref.watch(apiClientProvider)),
+  (ref) => AjoRepository(ref.watch(groupApiClientProvider)),
 );
 
 class AjoRepository {
   const AjoRepository(this._apiClient);
 
-  final ApiClient _apiClient;
+  final GroupApiClient _apiClient;
 
   Future<void> createCircle({
     required String name,
