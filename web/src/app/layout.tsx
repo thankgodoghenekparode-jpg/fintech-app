@@ -1,11 +1,10 @@
 import type { Metadata } from 'next';
 import './globals.css';
-import { en } from '@/i18n/en';
 import { AppProviders } from './providers';
 
 export const metadata: Metadata = {
-  title: en.app.title,
-  description: en.app.description,
+  title: 'Sixth Bank | App Hub',
+  description: 'Consolidated fintech app workspace directory',
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

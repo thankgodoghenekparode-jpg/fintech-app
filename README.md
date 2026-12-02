@@ -25,7 +25,7 @@ npm install
 npm run dev
 ```
 
-The mobile app requires a backend implementing the documented APIs. The Developer 3 business dashboard mounts the supplied package UI in a restricted state because the backend response schema is undocumented. Other merchant route entries show integration status; they do not display sample financial data or submit actions. Back-office routes likewise keep authentication, data and state-changing controls disabled until staff auth, response schemas and authorization rules are specified.
+The web root (`/`) is a directory for navigating all currently available web workspaces and their screens. The mobile app is a separate Flutter app and must be run on a device or emulator. The mobile app requires a backend implementing the documented APIs. The Developer 3 business dashboard mounts the supplied package UI in a restricted state because the backend response schema is undocumented. Other merchant route entries show integration status; they do not display sample financial data or submit actions. Back-office routes likewise keep authentication, data and state-changing controls disabled until staff auth, response schemas and authorization rules are specified.
 
 ## Completion status
 
