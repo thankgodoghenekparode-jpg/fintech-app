@@ -74,6 +74,10 @@ final appRouter = GoRouter(
     if (path == '/demo/scheduled' && demoLoginEnabled) return null;
     if (path.startsWith('/demo/bills') && demoLoginEnabled) return null;
     if (path == '/demo/payment-unavailable' && demoLoginEnabled) return null;
+    if (path == '/group/more' && demoLoginEnabled) return null;
+    if (path.startsWith('/design-preview/') && demoLoginEnabled) return null;
+    if (path == '/services' && demoLoginEnabled) return null;
+    if (path.startsWith('/services/') && demoLoginEnabled) return null;
     if ({
       '/signup/details',
       '/signup/consent',
@@ -114,7 +118,13 @@ final appRouter = GoRouter(
     ...developerTwoRoutes(),
     GoRoute(
       path: '/demo',
-      builder: (context, state) => const DemoExperienceScreen(),
+      builder: (context, state) => DemoExperienceScreen(
+        initialTab: switch (state.uri.queryParameters['tab']) {
+          'cards' => 2,
+          'savings' => 3,
+          _ => 0,
+        },
+      ),
     ),
     GoRoute(
       path: '/demo/screens',
@@ -826,7 +836,8 @@ class _DeveloperThreeServicesScreen extends StatelessWidget {
                 child: ListTile(
                   leading: Icon(icon),
                   title: Text(title),
-                  subtitle: const Text('Module included; host connection pending'),
+                  subtitle:
+                      const Text('Module included; host connection pending'),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => context.push('/services/$route'),
                 ),
@@ -852,7 +863,8 @@ class _DeveloperThreeModuleScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final title = _titles[module];
-    if (title == null) return const Scaffold(body: Center(child: Text('Service not found')));
+    if (title == null)
+      return const Scaffold(body: Center(child: Text('Service not found')));
     return Scaffold(
       appBar: AppBar(title: Text(title)),
       body: Center(
@@ -865,7 +877,8 @@ class _DeveloperThreeModuleScreen extends StatelessWidget {
               children: [
                 const Icon(Icons.link_off_outlined, size: 40),
                 const SizedBox(height: 16),
-                Text('$title is included in this workspace', style: Theme.of(context).textTheme.titleLarge),
+                Text('$title is included in this workspace',
+                    style: Theme.of(context).textTheme.titleLarge),
                 const SizedBox(height: 8),
                 const Text(
                   'This feature needs its host adapter connected to the signed-in account and approved API response mappings. It will remain unavailable until those contracts are in place.',
@@ -879,5 +892,3 @@ class _DeveloperThreeModuleScreen extends StatelessWidget {
     );
   }
 }
-
-

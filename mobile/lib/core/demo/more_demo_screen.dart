@@ -30,7 +30,7 @@ class MoreDemoScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('More')),
+        appBar: AppBar(title: const Text('More services')),
         body: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 560),
@@ -64,6 +64,42 @@ class MoreDemoScreen extends StatelessWidget {
                           context.push('/design-preview/${section.screenId}'),
                     ),
                   ),
+                const Padding(
+                  padding: EdgeInsets.fromLTRB(8, 20, 8, 8),
+                  child: Text(
+                    'Commerce and financial services',
+                    style: TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                ),
+                for (final service in <(String, String, IconData)>[
+                  ('Escrow', 'escrow', Icons.handshake_outlined),
+                  (
+                    'Instant loan',
+                    'instant-loan',
+                    Icons.account_balance_outlined
+                  ),
+                  ('Pay Am Small', 'pay-am-small', Icons.shopping_bag_outlined),
+                  (
+                    'Spending insights',
+                    'spending-insights',
+                    Icons.insights_outlined
+                  ),
+                  (
+                    'Merchant tools',
+                    'merchant-tools',
+                    Icons.storefront_outlined
+                  ),
+                ])
+                  Card(
+                    child: ListTile(
+                      leading: Icon(service.$3),
+                      title: Text(service.$1),
+                      subtitle:
+                          const Text('Preview; account connection pending'),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => context.push('/services/${service.$2}'),
+                    ),
+                  ),
               ],
             ),
           ),
@@ -73,20 +109,15 @@ class MoreDemoScreen extends StatelessWidget {
           onDestinationSelected: (index) {
             switch (index) {
               case 0:
-                context.go('/design-preview/S-AGT-001?from=bottom-navigation');
+                context.go('/demo');
               case 1:
-                context.go('/design-preview/S-REV-001?from=bottom-navigation');
+                context.go('/demo/payments');
               case 2:
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content:
-                        Text('No Cards screen was supplied for this demo.'),
-                  ),
-                );
+                context.go('/demo?tab=cards');
               case 3:
-                context.go('/design-preview/S-TGT-001?from=bottom-navigation');
+                context.go('/demo?tab=savings');
               case 4:
-                context.go('/more');
+                context.go('/group/more');
             }
           },
           destinations: const [

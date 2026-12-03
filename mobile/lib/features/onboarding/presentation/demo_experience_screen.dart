@@ -2,21 +2,29 @@ import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 class DemoExperienceScreen extends StatefulWidget {
-  const DemoExperienceScreen({super.key});
+  const DemoExperienceScreen({super.key, this.initialTab = 0});
+
+  final int initialTab;
 
   @override
   State<DemoExperienceScreen> createState() => _DemoExperienceScreenState();
 }
 
 class _DemoExperienceScreenState extends State<DemoExperienceScreen> {
-  int _tab = 0;
+  late int _tab = widget.initialTab;
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     return Scaffold(
       appBar: AppBar(
-        title: Text(_tab == 0 ? 'Good morning, Ada' : 'Your cards'),
+        title: Text(switch (_tab) {
+          0 => 'Good morning, Ada',
+          1 => 'Payments',
+          2 => 'Your cards',
+          3 => 'Save & Borrow',
+          _ => 'More',
+        }),
         actions: [
           IconButton(
             tooltip: 'Exit demo',
@@ -95,14 +103,19 @@ class _DemoExperienceScreenState extends State<DemoExperienceScreen> {
               spacing: 12,
               runSpacing: 12,
               children: [
-                _DemoAction(Icons.swap_horiz, 'Send'),
-                _DemoAction(Icons.receipt_long_outlined, 'Pay bills'),
+                _DemoAction(Icons.swap_horiz, 'Send',
+                    onTap: () => context.push('/demo/payments')),
+                _DemoAction(Icons.receipt_long_outlined, 'Pay bills',
+                    onTap: () => context.push('/demo/payments')),
                 _DemoAction(
                   Icons.add_circle_outline,
                   'Add money',
                   onTap: () => context.push('/demo/add-money'),
                 ),
-                _DemoAction(Icons.credit_card_outlined, 'Cards'),
+                _DemoAction(Icons.credit_card_outlined, 'Cards',
+                    onTap: () => setState(() => _tab = 2)),
+                _DemoAction(Icons.savings_outlined, 'Savings',
+                    onTap: () => setState(() => _tab = 3)),
               ],
             ),
             const SizedBox(height: 24),
@@ -135,7 +148,7 @@ class _DemoExperienceScreenState extends State<DemoExperienceScreen> {
               amount: '+₦250,000.00',
               credit: true,
             ),
-          ] else ...[
+          ] else if (_tab == 2) ...[
             Text('Virtual naira cards',
                 style: Theme.of(context).textTheme.titleLarge),
             const SizedBox(height: 8),
@@ -153,32 +166,98 @@ class _DemoExperienceScreenState extends State<DemoExperienceScreen> {
                 enabled: false,
               ),
             ),
+          ] else if (_tab == 3) ...[
+            Text('Save & Borrow',
+                style: Theme.of(context).textTheme.titleLarge),
+            const SizedBox(height: 8),
+            const Text(
+                'Explore the product previews included with this app. Sample screens are read-only.'),
+            const SizedBox(height: 16),
+            _DemoServiceLink('Target Savings', Icons.savings_outlined,
+                '/design-preview/S-TGT-001'),
+            _DemoServiceLink('Cooperatives', Icons.groups_outlined,
+                '/design-preview/S-COOP-001'),
+            _DemoServiceLink('Ajo / Esusu', Icons.cyclone_outlined,
+                '/design-preview/S-AJO-001'),
+            _DemoServiceLink('Pay Am Small', Icons.shopping_bag_outlined,
+                '/services/pay-am-small'),
+            _DemoServiceLink('Instant loan', Icons.account_balance_outlined,
+                '/services/instant-loan'),
+            _DemoServiceLink(
+                'Escrow', Icons.handshake_outlined, '/services/escrow'),
+          ] else ...[
+            Text('More', style: Theme.of(context).textTheme.titleLarge),
+            const SizedBox(height: 12),
+            _DemoServiceLink(
+                'More services', Icons.grid_view_outlined, '/group/more'),
+            _DemoServiceLink(
+                'Profile preview', Icons.person_outline, '/demo/profile'),
+            _DemoServiceLink('Security and devices', Icons.security_outlined,
+                '/demo/security'),
+            _DemoServiceLink(
+                'Help and support', Icons.help_outline, '/demo/help'),
+            _DemoServiceLink('Branch and agent locator', Icons.place_outlined,
+                '/demo/locator'),
+            OutlinedButton.icon(
+              onPressed: () => context.push('/demo/screens'),
+              icon: const Icon(Icons.grid_view_outlined),
+              label: const Text('Browse implemented screens'),
+            ),
           ],
         ],
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _tab,
         onDestinationSelected: (value) {
-          if (value == 2) {
-            context.push('/demo/payments');
-          } else {
-            setState(() => _tab = value);
+          switch (value) {
+            case 1:
+              context.go('/demo/payments');
+            case 4:
+              context.go('/group/more');
+            default:
+              setState(() => _tab = value);
           }
         },
         destinations: const [
           NavigationDestination(icon: Icon(Icons.home_outlined), label: 'Home'),
           NavigationDestination(
+            icon: Icon(Icons.payments_outlined),
+            label: 'Payments',
+          ),
+          NavigationDestination(
             icon: Icon(Icons.credit_card_outlined),
             label: 'Cards',
           ),
           NavigationDestination(
-            icon: Icon(Icons.payments_outlined),
-            label: 'Payments',
+            icon: Icon(Icons.savings_outlined),
+            label: 'Save & Borrow',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.more_horiz),
+            label: 'More',
           ),
         ],
       ),
     );
   }
+}
+
+class _DemoServiceLink extends StatelessWidget {
+  const _DemoServiceLink(this.title, this.icon, this.route);
+
+  final String title;
+  final IconData icon;
+  final String route;
+
+  @override
+  Widget build(BuildContext context) => Card(
+        child: ListTile(
+          leading: Icon(icon),
+          title: Text(title),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => context.push(route),
+        ),
+      );
 }
 
 class _BalancePanel extends StatelessWidget {
