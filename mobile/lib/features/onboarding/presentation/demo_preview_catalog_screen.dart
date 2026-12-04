@@ -4,6 +4,13 @@ import 'package:go_router/go_router.dart';
 class DemoPreviewCatalogScreen extends StatelessWidget {
   const DemoPreviewCatalogScreen({super.key});
 
+  static const _forest = Color(0xFF064C37);
+  static const _background = Color(0xFFFAFBF8);
+  static const _badge = Color(0xFFE5F3E5);
+  static const _heading = Color(0xFF111827);
+  static const _muted = Color(0xFF52666B);
+  static const _border = Color(0xFFDCE7DF);
+
   static const _available = <_DemoPreviewItem>[
     _DemoPreviewItem(
         'Home and cards', 'Sample account data', Icons.home_outlined, '/demo'),
@@ -116,54 +123,175 @@ class DemoPreviewCatalogScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
+        backgroundColor: _background,
         appBar: AppBar(
+          toolbarHeight: 64,
+          backgroundColor: _forest,
+          foregroundColor: Colors.white,
+          surfaceTintColor: Colors.transparent,
           leading: IconButton(
             tooltip: 'Back',
             onPressed: () => context.pop(),
             icon: const Icon(Icons.arrow_back),
           ),
-          title: const Text('Implemented screen previews'),
+          titleSpacing: 8,
+          title: Row(
+            children: [
+              Container(
+                width: 1,
+                height: 30,
+                margin: const EdgeInsets.only(right: 16),
+                color: Colors.white38,
+              ),
+              const Expanded(
+                child: Text(
+                  'Implemented screen previews',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
+                ),
+              ),
+            ],
+          ),
         ),
-        body: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
-          children: [
-            Card(
-              color: Theme.of(context).colorScheme.tertiaryContainer,
-              child: const ListTile(
-                leading: Icon(Icons.info_outline),
-                title: Text('Demo mode - sample data only'),
-                subtitle: Text(
-                  'Preview screens without signing in. No real account, payments, cards, consent, or support requests are created.',
+        body: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 760),
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(18, 22, 18, 28),
+              children: [
+                const Text(
+                  'Open previews',
+                  style: TextStyle(
+                    color: _heading,
+                    fontSize: 30,
+                    height: 1.1,
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
-              ),
+                const SizedBox(height: 8),
+                const Text(
+                  'Explore the implemented app screens',
+                  style: TextStyle(
+                    color: _muted,
+                    fontSize: 16,
+                    height: 1.3,
+                  ),
+                ),
+                const SizedBox(height: 24),
+                for (final item in _available)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: Material(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(22),
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(22),
+                        onTap: () => context.push(item.route),
+                        child: Container(
+                          constraints: const BoxConstraints(minHeight: 94),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 12,
+                          ),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(22),
+                            border: Border.all(color: _border),
+                            boxShadow: const [
+                              BoxShadow(
+                                color: Color(0x100A3829),
+                                blurRadius: 10,
+                                offset: Offset(0, 3),
+                              ),
+                            ],
+                          ),
+                          child: Row(
+                            children: [
+                              Container(
+                                width: 54,
+                                height: 54,
+                                decoration: BoxDecoration(
+                                  color: _badge,
+                                  borderRadius: BorderRadius.circular(18),
+                                ),
+                                child: Icon(
+                                  item.icon,
+                                  color: _forest,
+                                  size: 28,
+                                ),
+                              ),
+                              const SizedBox(width: 14),
+                              Expanded(
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      item.title,
+                                      style: const TextStyle(
+                                        color: _heading,
+                                        fontSize: 17,
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 3),
+                                    Text(
+                                      item.note,
+                                      style: const TextStyle(
+                                        color: _muted,
+                                        fontSize: 14,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              const Icon(
+                                Icons.chevron_right,
+                                color: _forest,
+                                size: 30,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                const SizedBox(height: 20),
+                const Text(
+                  'Needs a connected backend',
+                  style: TextStyle(
+                    color: _heading,
+                    fontSize: 22,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                for (final label in _backendRequired)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: Material(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(18),
+                      child: ListTile(
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(18),
+                          side: const BorderSide(color: _border),
+                        ),
+                        leading: const CircleAvatar(
+                          backgroundColor: _badge,
+                          foregroundColor: _forest,
+                          child: Icon(Icons.cloud_off_outlined),
+                        ),
+                        title: Text(label,
+                            style: const TextStyle(color: _heading)),
+                        subtitle: const Text('Connect the API to load live data.'),
+                      ),
+                    ),
+                  ),
+              ],
             ),
-            const SizedBox(height: 16),
-            Text('Open previews',
-                style: Theme.of(context).textTheme.titleLarge),
-            const SizedBox(height: 8),
-            for (final item in _available)
-              Card(
-                child: ListTile(
-                  leading: Icon(item.icon),
-                  title: Text(item.title),
-                  subtitle: Text(item.note),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => context.push(item.route),
-                ),
-              ),
-            const SizedBox(height: 18),
-            Text('Needs a connected backend',
-                style: Theme.of(context).textTheme.titleLarge),
-            const SizedBox(height: 8),
-            for (final label in _backendRequired)
-              Card(
-                child: ListTile(
-                  leading: const Icon(Icons.cloud_off_outlined),
-                  title: Text(label),
-                  subtitle: const Text('Connect the API to load live data.'),
-                ),
-              ),
-          ],
+          ),
         ),
       );
 }

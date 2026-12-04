@@ -77,6 +77,11 @@ class _CreateCircleScreenState extends ConsumerState<CreateCircleScreen> {
       return;
     }
 
+    if (const bool.fromEnvironment('ENABLE_DEMO_LOGIN')) {
+      setState(() => _created = true);
+      return;
+    }
+
     setState(() {
       _submitting = true;
       _error = null;
@@ -434,12 +439,16 @@ class _CreateCircleScreenState extends ConsumerState<CreateCircleScreen> {
                 const Icon(Icons.check_circle_outline, size: 56),
                 const SizedBox(height: 16),
                 Text(
-                  AppText.circleCreated,
+                  const bool.fromEnvironment('ENABLE_DEMO_LOGIN')
+                      ? 'Circle preview ready'
+                      : AppText.circleCreated,
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
                 const SizedBox(height: 8),
-                const Text(
-                  AppText.circleCreatedInfo,
+                Text(
+                  const bool.fromEnvironment('ENABLE_DEMO_LOGIN')
+                      ? 'Your circle details are ready to review in this local demo. No circle was created on a server and no money was collected.'
+                      : AppText.circleCreatedInfo,
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 20),

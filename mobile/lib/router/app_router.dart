@@ -35,12 +35,15 @@ import '../features/home/presentation/transaction_detail_screen.dart';
 import '../features/home/presentation/transaction_receipt_screen.dart';
 import '../features/home/presentation/transaction_history_screen.dart';
 import '../features/home/presentation/cards_home_screen.dart';
+import '../features/settings/presentation/settings_screens.dart';
 import '../features/home/data/home_repository.dart';
 import '../features/payments/presentation/payments_hub_screen.dart';
 import '../features/payments/data/payments_repository.dart';
 import '../features/payments/presentation/scheduled_payments_screen.dart';
 import '../features/payments/presentation/bills_demo_screens.dart';
 import '../features/payments/presentation/live_bill_screens.dart';
+import '../features/services/presentation/pay_am_small_demo_screen.dart';
+import '../features/services/presentation/escrow_demo_screen.dart';
 import '../features/cards/presentation/card_create_screen.dart';
 import '../features/cards/presentation/card_detail_screen.dart';
 import '../features/cards/presentation/card_limits_screen.dart';
@@ -68,6 +71,8 @@ final appRouter = GoRouter(
     if (path == '/demo/devices' && demoLoginEnabled) return null;
     if (path == '/demo/account-details' && demoLoginEnabled) return null;
     if (path == '/demo/profile' && demoLoginEnabled) return null;
+    if (path == '/demo/settings' && demoLoginEnabled) return null;
+    if (path.startsWith('/demo/settings/') && demoLoginEnabled) return null;
     if (path == '/demo/add-money' && demoLoginEnabled) return null;
     if (path == '/demo/report-problem' && demoLoginEnabled) return null;
     if (path == '/demo/payments' && demoLoginEnabled) return null;
@@ -135,6 +140,36 @@ final appRouter = GoRouter(
       builder: (context, state) => const _DeveloperThreeServicesScreen(),
     ),
     GoRoute(
+      path: '/services/pay-am-small',
+      builder: (context, state) => const PayAmSmallDemoScreen.home(),
+    ),
+    GoRoute(
+      path: '/services/pay-am-small/product/:productId',
+      builder: (context, state) => PayAmSmallDemoScreen.product(
+        state.pathParameters['productId'] ?? '',
+      ),
+    ),
+    GoRoute(
+      path: '/services/pay-am-small/vendor/:vendorId',
+      builder: (context, state) => PayAmSmallDemoScreen.vendor(
+        state.pathParameters['vendorId'] ?? '',
+      ),
+    ),
+    GoRoute(
+      path: '/services/escrow',
+      builder: (context, state) => const EscrowDemoScreen.home(),
+    ),
+    GoRoute(
+      path: '/services/escrow/create',
+      builder: (context, state) => const EscrowDemoScreen.create(),
+    ),
+    GoRoute(
+      path: '/services/escrow/deal/:dealId',
+      builder: (context, state) => EscrowDemoScreen.detail(
+        state.pathParameters['dealId'] ?? '',
+      ),
+    ),
+    GoRoute(
       path: '/services/:module',
       builder: (context, state) => _DeveloperThreeModuleScreen(
         module: state.pathParameters['module'] ?? '',
@@ -165,6 +200,19 @@ final appRouter = GoRouter(
         ],
         child: const ProfileScreen(demo: true),
       ),
+    ),
+    GoRoute(
+      path: '/demo/settings',
+      builder: (context, state) => const SettingsHomeScreen(demo: true),
+    ),
+    GoRoute(
+      path: '/demo/settings/app',
+      builder: (context, state) => const AppPreferencesScreen(),
+    ),
+    GoRoute(
+      path: '/demo/settings/notifications',
+      builder: (context, state) =>
+          const NotificationPreferencesScreen(demo: true),
     ),
     GoRoute(
       path: '/demo/legal',
@@ -496,6 +544,18 @@ final appRouter = GoRouter(
     GoRoute(
       path: '/notifications',
       builder: (context, state) => const NotificationsScreen(),
+    ),
+    GoRoute(
+      path: '/settings',
+      builder: (context, state) => const SettingsHomeScreen(),
+    ),
+    GoRoute(
+      path: '/settings/app',
+      builder: (context, state) => const AppPreferencesScreen(),
+    ),
+    GoRoute(
+      path: '/settings/notifications',
+      builder: (context, state) => const NotificationPreferencesScreen(),
     ),
     GoRoute(
       path: '/account-details',
@@ -863,8 +923,9 @@ class _DeveloperThreeModuleScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final title = _titles[module];
-    if (title == null)
+    if (title == null) {
       return const Scaffold(body: Center(child: Text('Service not found')));
+    }
     return Scaffold(
       appBar: AppBar(title: Text(title)),
       body: Center(

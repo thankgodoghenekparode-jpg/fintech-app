@@ -164,6 +164,12 @@ class _MoreContentState extends ConsumerState<_MoreContent> {
         _MoreGroup(
           children: [
             _MoreRow(
+              icon: Icons.settings_outlined,
+              title: 'Settings',
+              subtitle: 'Account, security, notifications, and app preferences',
+              onTap: () => context.push('/settings'),
+            ),
+            _MoreRow(
               icon: Icons.badge_outlined,
               title: text.moreProfileKyc,
               subtitle: text.moreProfileSubtitle,

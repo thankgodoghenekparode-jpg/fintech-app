@@ -56,6 +56,10 @@ class _CreateCooperativeScreenState
   }
 
   Future<void> _submit() async {
+    if (const bool.fromEnvironment('ENABLE_DEMO_LOGIN')) {
+      setState(() => _submitted = true);
+      return;
+    }
     if (_type == 'REGISTERED' || _type == 'INFORMAL') {
       setState(() => _error = _type == 'REGISTERED'
           ? AppText.registeredUnavailable
@@ -327,10 +331,18 @@ class _CreateCooperativeScreenState
             children: [
               const Icon(Icons.check_circle_outline, size: 56),
               const SizedBox(height: 16),
-              Text(AppText.created,
+              Text(
+                  const bool.fromEnvironment('ENABLE_DEMO_LOGIN')
+                      ? 'Cooperative preview ready'
+                      : AppText.created,
                   style: Theme.of(context).textTheme.titleLarge),
               const SizedBox(height: 8),
-              const Text(AppText.createdInfo, textAlign: TextAlign.center),
+              Text(
+                const bool.fromEnvironment('ENABLE_DEMO_LOGIN')
+                    ? 'Your cooperative details are ready in this local demo. Nothing was created on a server or shared with members.'
+                    : AppText.createdInfo,
+                textAlign: TextAlign.center,
+              ),
               const SizedBox(height: 24),
               FilledButton(
                 onPressed: () => context.go('/coop'),

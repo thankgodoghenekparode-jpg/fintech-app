@@ -44,13 +44,17 @@ List<RouteBase> developerTwoRoutes() =>
             path: '/design-preview/:screenId',
             builder: (context, state) {
               final screenId = state.pathParameters['screenId']!;
-              if (screenId == 'S-AGT-001') {
-                return const AgentHomeDemoScreen();
-              }
-              return ReferenceDemoScreen(
-                screenId: screenId,
-                sourceRoute: state.uri.queryParameters['from'] ?? '',
-              );
+              return switch (screenId) {
+                'S-AGT-001' => const AgentHomeDemoScreen(),
+                'S-AJO-001' => const AjoHomeScreen(),
+                'S-COOP-001' => const CooperativeHomeScreen(),
+                'S-REV-001' => const RevenueScreen(
+                    title: 'Dues and levies',
+                    description: 'Browse sample bills and try the local demo flows.',
+                  ),
+                'S-TGT-001' => const TargetSavingsDemoScreen(),
+                _ => ReferenceDemoScreen(screenId: screenId),
+              };
             },
           ),
           GoRoute(
@@ -280,7 +284,7 @@ List<RouteBase> developerTwoRoutes() =>
           ),
           GoRoute(
             path: '/targets',
-            builder: (context, state) => const TargetSavingsHomeScreen(),
+            builder: (context, state) => const TargetSavingsDemoScreen(),
           ),
           GoRoute(
             path: '/targets/new',

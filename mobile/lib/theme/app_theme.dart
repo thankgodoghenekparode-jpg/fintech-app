@@ -1,24 +1,24 @@
 import 'package:material_ui/material_ui.dart';
 
 abstract final class AppTheme {
-  static const _brand = Color(0xFF8E1B4A);
+  static const _brand = Color(0xFF087F69);
 
   static ThemeData get light => _build(
     brightness: Brightness.light,
     primary: _brand,
-    canvas: const Color(0xFFFAF8F7),
+    canvas: const Color(0xFFFAFBF8),
     surface: Colors.white,
-    foreground: const Color(0xFF1E1A1B),
-    border: const Color(0xFFE4DEDC),
+    foreground: const Color(0xFF182824),
+    border: const Color(0xFFDDE8E3),
   );
 
   static ThemeData get dark => _build(
     brightness: Brightness.dark,
-    primary: const Color(0xFFE0709A),
-    canvas: const Color(0xFF121011),
-    surface: const Color(0xFF1C1819),
-    foreground: const Color(0xFFF5F1F0),
-    border: const Color(0xFF3A3335),
+    primary: const Color(0xFF58D8B8),
+    canvas: const Color(0xFF101916),
+    surface: const Color(0xFF18231F),
+    foreground: const Color(0xFFEAF4EF),
+    border: const Color(0xFF34443D),
   );
 
   static ThemeData _build({

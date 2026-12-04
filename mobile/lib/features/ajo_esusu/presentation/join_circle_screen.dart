@@ -51,9 +51,26 @@ class _JoinCircleScreenState extends State<JoinCircleScreen> {
                     _validCode ? null : AppText.ajoInviteCodeInvalid,
               ),
               const SizedBox(height: 16),
-              const FilledButton(
-                onPressed: null,
-                child: Text(AppText.ajoPreviewUnavailableAction),
+              FilledButton(
+                onPressed: () {
+                  if (!(_formKey.currentState?.validate() ?? false)) return;
+                  showDialog<void>(
+                    context: context,
+                    builder: (context) => AlertDialog(
+                      title: const Text('Invite preview'),
+                      content: Text(
+                        'Code ${_codeController.text.trim()} is ready to review. This local demo does not join a real circle.',
+                      ),
+                      actions: [
+                        TextButton(
+                          onPressed: () => Navigator.pop(context),
+                          child: const Text('Done'),
+                        ),
+                      ],
+                    ),
+                  );
+                },
+                child: const Text('Review invite'),
               ),
               const SizedBox(height: 20),
               Container(
@@ -69,7 +86,11 @@ class _JoinCircleScreenState extends State<JoinCircleScreen> {
                     children: [
                       Icon(Icons.info_outline),
                       SizedBox(width: 12),
-                      Expanded(child: Text(AppText.ajoPreviewUnavailable)),
+                      Expanded(
+                        child: Text(
+                          'Demo mode: enter an invite code to preview the join step. No real membership is created.',
+                        ),
+                      ),
                     ],
                   ),
                 ),

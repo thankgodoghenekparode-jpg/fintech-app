@@ -81,7 +81,7 @@ class ReferenceDemoGalleryScreen extends StatelessWidget {
                   child: Padding(
                     padding: EdgeInsets.all(16),
                     child: Text(
-                      'Interactive demos using supplied sample content. Changes stay local; there is no live account data or transaction processing.',
+                      'Read-only screenshots of the supplied designs. There is no live account data or transaction processing.',
                     ),
                   ),
                 ),
@@ -89,7 +89,7 @@ class ReferenceDemoGalleryScreen extends StatelessWidget {
                   ListTile(
                     leading: const Icon(Icons.phone_android_outlined),
                     title: Text(screenId),
-                    subtitle: const Text('Open interactive demo screen'),
+                    subtitle: const Text('Open supplied design screenshot'),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () => context.push('/design-preview/$screenId'),
                   ),

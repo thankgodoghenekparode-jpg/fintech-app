@@ -2,11 +2,13 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'l10n/app_localizations.dart';
 import 'router/app_router.dart';
 import 'theme/app_theme.dart';
 import 'features/system/presentation/offline_screen.dart';
+import 'features/settings/data/app_preferences.dart';
 
 const _sessionInactivityTimeout = Duration(
   seconds: int.fromEnvironment('SESSION_INACTIVITY_SECONDS', defaultValue: 120),
@@ -131,16 +133,16 @@ class _SessionLockGateState extends State<SessionLockGate>
       );
 }
 
-class YourApp extends StatelessWidget {
+class YourApp extends ConsumerWidget {
   const YourApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
-      themeMode: ThemeMode.system,
+      themeMode: ref.watch(appThemeModeProvider),
       routerConfig: appRouter,
       builder: (context, child) => SessionLockGate(
         child: DeviceOfflineGuard(

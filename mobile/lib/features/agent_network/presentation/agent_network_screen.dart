@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-class AgentNetworkScreen extends StatelessWidget {
+class AgentNetworkScreen extends StatefulWidget {
   const AgentNetworkScreen({
     required this.title,
     required this.description,
@@ -14,6 +14,13 @@ class AgentNetworkScreen extends StatelessWidget {
   final String description;
   final List<String> fields;
   final List<String> actions;
+
+  @override
+  State<AgentNetworkScreen> createState() => _AgentNetworkScreenState();
+}
+
+class _AgentNetworkScreenState extends State<AgentNetworkScreen> {
+  final Map<String, String> _values = {};
 
   static const _routes = <String, String>{
     'Agent home': '/agent',
@@ -30,13 +37,13 @@ class AgentNetworkScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('Agent Network')),
+        appBar: AppBar(title: Text(widget.title == 'Agent home' ? 'Agent Network' : widget.title)),
         body: ListView(
           padding: const EdgeInsets.all(24),
           children: [
-            Text(title, style: Theme.of(context).textTheme.headlineSmall),
+            Text(widget.title, style: Theme.of(context).textTheme.headlineSmall),
             const SizedBox(height: 8),
-            Text(description),
+            Text(widget.description),
             const SizedBox(height: 18),
             const Card(
               child: Padding(
@@ -44,37 +51,37 @@ class AgentNetworkScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Live account information unavailable',
+                    Text('Local demo mode',
                         style: TextStyle(fontWeight: FontWeight.w600)),
                     SizedBox(height: 6),
                     Text(
-                        'The API does not define the response fields for this screen. Actions that move money or change account state are disabled until the response and session contracts are integrated.'),
+                        'Try the sample flow with your own inputs. Confirmations are previews only and do not move money or update an account.'),
                   ],
                 ),
               ),
             ),
-            if (fields.isNotEmpty) ...[
+            if (widget.fields.isNotEmpty) ...[
               const SizedBox(height: 18),
-              for (final field in fields) ...[
+              for (final field in widget.fields) ...[
                 TextField(
-                  enabled: false,
+                  onChanged: (value) => _values[field] = value,
                   decoration: InputDecoration(labelText: field),
                 ),
                 const SizedBox(height: 12),
               ],
-              for (final action in actions)
+              for (final action in widget.actions)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 8),
                   child: FilledButton(
-                    onPressed: null,
+                    onPressed: () => _showDemoAction(context, action),
                     child: Text(action),
                   ),
                 ),
             ],
-            if (title == 'Agent home' || title == 'Find an agent') ...[
+            if (widget.title == 'Agent home' || widget.title == 'Find an agent') ...[
               const SizedBox(height: 12),
               for (final entry in _routes.entries)
-                if (entry.key != title)
+                if (entry.key != widget.title)
                   Card(
                     child: ListTile(
                       title: Text(entry.key),
@@ -86,4 +93,27 @@ class AgentNetworkScreen extends StatelessWidget {
           ],
         ),
       );
+
+  void _showDemoAction(BuildContext context, String action) {
+    final entered = _values.entries
+        .where((entry) => entry.value.trim().isNotEmpty)
+        .map((entry) => '${entry.key}: ${entry.value.trim()}')
+        .join('\n');
+    if (_values.isNotEmpty && entered.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Enter the requested details first.')),
+      );
+      return;
+    }
+    showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Demo action preview'),
+        content: Text('$action\n\n${entered.isEmpty ? 'Sample flow opened.' : entered}\n\nNothing was submitted and no money was moved.'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Done')),
+        ],
+      ),
+    );
+  }
 }

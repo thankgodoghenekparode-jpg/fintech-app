@@ -51,9 +51,26 @@ class _JoinCooperativeScreenState extends State<JoinCooperativeScreen> {
                     _validCode ? null : AppText.cooperativeInviteCodeInvalid,
               ),
               const SizedBox(height: 16),
-              const FilledButton(
-                onPressed: null,
-                child: Text(AppText.previewUnavailableAction),
+              FilledButton(
+                onPressed: () {
+                  if (!(_formKey.currentState?.validate() ?? false)) return;
+                  showDialog<void>(
+                    context: context,
+                    builder: (context) => AlertDialog(
+                      title: const Text('Invite preview'),
+                      content: Text(
+                        'Code ${_codeController.text.trim()} is ready to review. This local demo does not join a real cooperative.',
+                      ),
+                      actions: [
+                        TextButton(
+                          onPressed: () => Navigator.pop(context),
+                          child: const Text('Done'),
+                        ),
+                      ],
+                    ),
+                  );
+                },
+                child: const Text('Review invite'),
               ),
               const SizedBox(height: 20),
               Container(
@@ -70,7 +87,9 @@ class _JoinCooperativeScreenState extends State<JoinCooperativeScreen> {
                       Icon(Icons.info_outline),
                       SizedBox(width: 12),
                       Expanded(
-                        child: Text(AppText.cooperativePreviewUnavailable),
+                        child: Text(
+                          'Demo mode: enter an invite code to preview the join step. No real membership is created.',
+                        ),
                       ),
                     ],
                   ),

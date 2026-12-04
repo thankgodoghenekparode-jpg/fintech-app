@@ -52,9 +52,9 @@ class _AgentHomeDemoScreenState extends State<AgentHomeDemoScreen> {
     }).toList();
 
     return Scaffold(
-      backgroundColor: const Color(0xFFFFF8F8),
+      backgroundColor: const Color(0xFFFAFBF8),
       appBar: AppBar(
-        backgroundColor: const Color(0xFFFFF8F8),
+        backgroundColor: const Color(0xFFFAFBF8),
         leading: IconButton(
           tooltip: 'Back to design previews',
           onPressed: () => context.go('/design-previews'),
@@ -81,7 +81,7 @@ class _AgentHomeDemoScreenState extends State<AgentHomeDemoScreen> {
                       ?.copyWith(fontWeight: FontWeight.w700)),
               Text('Fast Terminal Mode',
                   style: theme.textTheme.labelSmall
-                      ?.copyWith(color: const Color(0xFF564146))),
+                      ?.copyWith(color: const Color(0xFF52645F))),
             ],
           ),
           const SizedBox(height: 10),
@@ -155,7 +155,7 @@ class _AgentHomeDemoScreenState extends State<AgentHomeDemoScreen> {
             color: Colors.white,
             child: ListTile(
               leading: const Icon(Icons.headset_mic_outlined,
-                  color: Color(0xFF8E1B4A)),
+                  color: Color(0xFF087F69)),
               title: const Text('Need Field Operator Help?'),
               subtitle: const Text('Lagos Field Rep: 0800-YOURAPP-AGN'),
               trailing: OutlinedButton(
@@ -172,9 +172,9 @@ class _AgentHomeDemoScreenState extends State<AgentHomeDemoScreen> {
   Widget _demoNotice() => Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: const Color(0xFFFFF0F2),
+          color: const Color(0xFFEAF5F1),
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: const Color(0xFFEDCED6)),
+          border: Border.all(color: const Color(0xFFDDE8E3)),
         ),
         child: const Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -183,7 +183,7 @@ class _AgentHomeDemoScreenState extends State<AgentHomeDemoScreen> {
             SizedBox(width: 8),
             Expanded(
               child: Text(
-                'Design sample - not live account data. Money actions are disabled in this demo.',
+                'Interactive sample only. You can explore the forms; no real money or account data is used.',
               ),
             ),
           ],
@@ -196,8 +196,8 @@ class _AgentHomeDemoScreenState extends State<AgentHomeDemoScreen> {
           leading: Stack(
             children: [
               const CircleAvatar(
-                backgroundColor: Color(0xFFFFD9E1),
-                foregroundColor: Color(0xFF6D0033),
+                backgroundColor: Color(0xFFD8F1EA),
+                foregroundColor: Color(0xFF075B4C),
                 child:
                     Text('AP', style: TextStyle(fontWeight: FontWeight.w700)),
               ),
@@ -231,7 +231,7 @@ class _AgentHomeDemoScreenState extends State<AgentHomeDemoScreen> {
           subtitle: const Text('Lagos Terminal  ·  Online'),
           trailing: IconButton(
             tooltip: 'Notifications (demo only)',
-            onPressed: () => _showDemoMessage(context),
+              onPressed: () => _showDemoMessage(context, 'Notifications'),
             icon: const Icon(Icons.notifications_none),
           ),
         ),
@@ -240,11 +240,11 @@ class _AgentHomeDemoScreenState extends State<AgentHomeDemoScreen> {
   Widget _floatCard(BuildContext context) => Container(
         padding: const EdgeInsets.all(18),
         decoration: BoxDecoration(
-          color: const Color(0xFF8E1B4A),
+          color: const Color(0xFF087F69),
           borderRadius: BorderRadius.circular(20),
           boxShadow: const [
             BoxShadow(
-              color: Color(0x338E1B4A),
+              color: Color(0x33087F69),
               blurRadius: 20,
               offset: Offset(0, 8),
             ),
@@ -296,7 +296,7 @@ class _AgentHomeDemoScreenState extends State<AgentHomeDemoScreen> {
                   icon: const Icon(Icons.bolt, size: 18),
                   label: const Text('Top Up'),
                   style: FilledButton.styleFrom(
-                    foregroundColor: const Color(0xFF6D0033),
+                    foregroundColor: const Color(0xFF075B4C),
                     backgroundColor: Colors.white,
                   ),
                 ),
@@ -347,7 +347,7 @@ class _AgentHomeDemoScreenState extends State<AgentHomeDemoScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(icon, color: const Color(0xFF8E1B4A), size: 28),
+                Icon(icon, color: const Color(0xFF087F69), size: 28),
                 const SizedBox(height: 12),
                 Text(title,
                     style: const TextStyle(
@@ -358,7 +358,7 @@ class _AgentHomeDemoScreenState extends State<AgentHomeDemoScreen> {
                 const SizedBox(height: 8),
                 Text(label,
                     style: const TextStyle(
-                        color: Color(0xFF6D0033),
+                        color: Color(0xFF075B4C),
                         fontSize: 11,
                         fontWeight: FontWeight.w600)),
               ],
@@ -372,7 +372,7 @@ class _AgentHomeDemoScreenState extends State<AgentHomeDemoScreen> {
       Expanded(
         child: TextButton(
           onPressed: route == null
-              ? () => _showDemoMessage(context)
+              ? () => _showDemoMessage(context, label)
               : () => context.go(route),
           child: Column(
             children: [
@@ -389,8 +389,8 @@ class _AgentHomeDemoScreenState extends State<AgentHomeDemoScreen> {
         margin: const EdgeInsets.only(bottom: 8),
         child: ListTile(
           leading: CircleAvatar(
-            backgroundColor: const Color(0xFFFFF0F2),
-            foregroundColor: const Color(0xFF8E1B4A),
+            backgroundColor: const Color(0xFFEAF5F1),
+            foregroundColor: const Color(0xFF087F69),
             child: Icon(activity.icon),
           ),
           title: Text(activity.name,
@@ -409,9 +409,9 @@ class _AgentHomeDemoScreenState extends State<AgentHomeDemoScreen> {
         ),
       );
 
-  void _showDemoMessage(BuildContext context) {
+  void _showDemoMessage(BuildContext context, String action) {
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('This sample screen is read-only.')),
+      SnackBar(content: Text('$action preview opened. No real account action was performed.')),
     );
   }
 

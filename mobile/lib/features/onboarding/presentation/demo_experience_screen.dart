@@ -15,6 +15,15 @@ class _DemoExperienceScreenState extends State<DemoExperienceScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (_tab == 0) {
+      return _ReferenceHomeScreen(onTabSelected: (tab) {
+        if (tab == 1) {
+          context.go('/demo/payments');
+        } else {
+          setState(() => _tab = tab);
+        }
+      });
+    }
     final colors = Theme.of(context).colorScheme;
     return Scaffold(
       appBar: AppBar(
@@ -189,6 +198,8 @@ class _DemoExperienceScreenState extends State<DemoExperienceScreen> {
             Text('More', style: Theme.of(context).textTheme.titleLarge),
             const SizedBox(height: 12),
             _DemoServiceLink(
+                'Settings', Icons.settings_outlined, '/demo/settings'),
+            _DemoServiceLink(
                 'More services', Icons.grid_view_outlined, '/group/more'),
             _DemoServiceLink(
                 'Profile preview', Icons.person_outline, '/demo/profile'),
@@ -240,6 +251,295 @@ class _DemoExperienceScreenState extends State<DemoExperienceScreen> {
       ),
     );
   }
+}
+
+class _ReferenceHomeScreen extends StatelessWidget {
+  const _ReferenceHomeScreen({required this.onTabSelected});
+
+  final ValueChanged<int> onTabSelected;
+
+  static const _background = Color(0xFFFAFBF8);
+  static const _surface = Color(0xFFFFFFFF);
+  static const _mint = Color(0xFF087F69);
+  static const _text = Color(0xFF182824);
+  static const _mutedText = Color(0xFF52645F);
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        backgroundColor: _background,
+        appBar: AppBar(
+          backgroundColor: _background,
+          foregroundColor: _text,
+          title: const Text('Good morning, Ada',
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500)),
+          actions: [
+            IconButton(
+              tooltip: 'Notifications',
+              onPressed: () => context.push('/demo/screens'),
+              icon: const Icon(Icons.notifications_none_rounded),
+            ),
+            const SizedBox(width: 8),
+          ],
+        ),
+        body: ListView(
+          padding: const EdgeInsets.fromLTRB(18, 8, 18, 24),
+          children: [
+            Row(children: [
+              Container(
+                width: 38,
+                height: 38,
+                decoration: BoxDecoration(
+                  color: _mint.withValues(alpha: .15),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: const Icon(Icons.account_balance_wallet_outlined,
+                    color: _mint),
+              ),
+              const SizedBox(width: 10),
+              const Expanded(
+                child: Text('Your everyday account',
+                    style: TextStyle(color: _mutedText, fontSize: 13)),
+              ),
+              TextButton(
+                onPressed: () => context.push('/demo/account-details'),
+                child: const Text('USD  ⌄',
+                    style: TextStyle(color: _text)),
+              ),
+            ]),
+            const SizedBox(height: 14),
+            Container(
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(
+                  colors: [Color(0xFFE7F6F1), Color(0xFFD8F1EA)],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+                borderRadius: BorderRadius.circular(24),
+                border: Border.all(color: _mint.withValues(alpha: .18)),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text('Total balance',
+                      style: TextStyle(color: _text, fontSize: 13)),
+                  const SizedBox(height: 6),
+                  const Text('₦4,286,500.20',
+                      style: TextStyle(
+                          color: _text,
+                          fontSize: 30,
+                          fontWeight: FontWeight.w600,
+                          letterSpacing: -.7)),
+                  const SizedBox(height: 18),
+                  Row(children: [
+                    Expanded(
+                      child: _HomePrimaryAction(
+                        icon: Icons.south_west_rounded,
+                        label: 'Request',
+                        filled: false,
+                        onTap: () => context.push('/demo/payments'),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: _HomePrimaryAction(
+                        icon: Icons.north_east_rounded,
+                        label: 'Transfer',
+                        filled: true,
+                        onTap: () => context.push('/demo/payments'),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    IconButton.filledTonal(
+                      onPressed: () => context.push('/demo/screens'),
+                      icon: const Icon(Icons.more_horiz),
+                      style: IconButton.styleFrom(
+                        foregroundColor: _text,
+                        backgroundColor: _mint.withValues(alpha: .12),
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14)),
+                      ),
+                    ),
+                  ]),
+                ],
+              ),
+            ),
+            const SizedBox(height: 26),
+            const Text('Categories',
+                style: TextStyle(
+                    color: _text,
+                    fontSize: 17,
+                    fontWeight: FontWeight.w600)),
+            const SizedBox(height: 12),
+            Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 680),
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    final columns = constraints.maxWidth < 340
+                        ? 2
+                        : constraints.maxWidth < 540
+                            ? 3
+                            : 4;
+                    return GridView.count(
+                      crossAxisCount: columns,
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      mainAxisSpacing: 10,
+                      crossAxisSpacing: 10,
+                      childAspectRatio: 1,
+                      children: [
+                        _HomeCategory(Icons.storefront_outlined, 'Agent Network',
+                            () => context.push('/design-preview/S-AGT-001')),
+                        _HomeCategory(Icons.groups_outlined, 'Ajo / Osusu',
+                            () => context.push('/ajo')),
+                        _HomeCategory(Icons.account_balance_outlined, 'Cooperatives',
+                            () => context.push('/coop')),
+                        _HomeCategory(Icons.receipt_long_outlined, 'Revenue',
+                            () => context.push('/dues')),
+                        _HomeCategory(Icons.savings_outlined, 'Target Savings',
+                            () => context.push('/targets')),
+                        _HomeCategory(Icons.handshake_outlined, 'Escrow',
+                            () => context.push('/services/escrow')),
+                        _HomeCategory(Icons.shopping_bag_outlined, 'Pay Small Small',
+                            () => context.push('/services/pay-am-small')),
+                      ],
+                    );
+                  },
+                ),
+              ),
+            ),
+            const SizedBox(height: 20),
+            Row(children: [
+              const Expanded(
+                child: Text('Great deals',
+                    style: TextStyle(
+                        color: _text,
+                        fontSize: 17,
+                        fontWeight: FontWeight.w600)),
+              ),
+              TextButton(
+                onPressed: () => context.push('/design-preview/S-TGT-001'),
+                child: const Text('See all', style: TextStyle(color: _mint)),
+              ),
+            ]),
+            Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: _surface,
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: const Color(0xFFDDE8E3)),
+              ),
+              child: Row(children: [
+                Container(
+                  width: 46,
+                  height: 46,
+                  decoration: BoxDecoration(
+                    color: _mint.withValues(alpha: .13),
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: const Icon(Icons.trending_up_rounded, color: _mint),
+                ),
+                const SizedBox(width: 12),
+                const Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('Long-term earning',
+                          style: TextStyle(
+                              color: _text,
+                              fontWeight: FontWeight.w600)),
+                      SizedBox(height: 4),
+                      Text('10 months · Investment · From ₦5,000',
+                          style: TextStyle(color: _mutedText, fontSize: 11)),
+                    ],
+                  ),
+                ),
+                const Icon(Icons.arrow_outward_rounded, color: _mint),
+              ]),
+            ),
+          ],
+        ),
+        bottomNavigationBar: NavigationBar(
+          backgroundColor: _surface,
+          indicatorColor: _mint.withValues(alpha: .16),
+          selectedIndex: 0,
+          onDestinationSelected: onTabSelected,
+          destinations: const [
+            NavigationDestination(
+                icon: Icon(Icons.home_outlined), label: 'Home'),
+            NavigationDestination(
+                icon: Icon(Icons.payments_outlined), label: 'Payments'),
+            NavigationDestination(
+                icon: Icon(Icons.credit_card_outlined), label: 'Cards'),
+            NavigationDestination(
+                icon: Icon(Icons.savings_outlined), label: 'Savings'),
+            NavigationDestination(
+                icon: Icon(Icons.more_horiz_rounded), label: 'More'),
+          ],
+        ),
+      );
+}
+
+class _HomePrimaryAction extends StatelessWidget {
+  const _HomePrimaryAction({
+    required this.icon,
+    required this.label,
+    required this.filled,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final bool filled;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => FilledButton.icon(
+        onPressed: onTap,
+        icon: Icon(icon, size: 17),
+        label: Text(label),
+        style: FilledButton.styleFrom(
+          foregroundColor: filled ? Colors.white : const Color(0xFF087F69),
+          backgroundColor:
+              filled ? const Color(0xFF087F69) : const Color(0xFFE7F6F1),
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 13),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        ),
+      );
+}
+
+class _HomeCategory extends StatelessWidget {
+  const _HomeCategory(this.icon, this.label, this.onTap);
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 10),
+          decoration: BoxDecoration(
+            color: const Color(0xFFEAF5F1),
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: const Color(0xFFDDE8E3)),
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(icon, color: const Color(0xFF087F69), size: 21),
+              const SizedBox(height: 7),
+              Text(label,
+                  textAlign: TextAlign.center,
+                  maxLines: 2,
+                  style: const TextStyle(color: Color(0xFF344B44), fontSize: 10)),
+            ],
+          ),
+        ),
+      );
 }
 
 class _DemoServiceLink extends StatelessWidget {
